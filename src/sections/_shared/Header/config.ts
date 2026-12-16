@@ -61,6 +61,7 @@ export const ACADEMY_NAV_IDS = [
   AcademyIDs.OurGoals,
   AcademyIDs.Academy,
   AcademyIDs.OurResults,
+  AcademyIDs.PrintedEditions,
   AcademyIDs.Chief,
   AcademyIDs.PastAndUpcomingEvents,
   AcademyIDs.AcademyStudents,

@@ -14,6 +14,7 @@ const MissionAndValues = lazy(() => import('../MissionAndValues'))
 const OurGoals = lazy(() => import('../OurGoals'))
 const OurSponsors = lazy(() => import('../OurSponsors'))
 const OurResults = lazy(() => import('../OurResults'))
+const PrintedEditions = lazy(() => import('../PrintedEditions'))
 const SpecialThanksToAllOurPartners = lazy(
   () => import('@/sections/_shared/SpecialThanksToAllOurPartners')
 )
@@ -51,13 +52,19 @@ const academyJsonLd = {
 
 export default function AcademyHomePage({ currentMonth }: { currentMonth: CurrentMonth }) {
   const [refIntro, inViewIntro] = useInView({ triggerOnce: false })
+  const [refPrintedEditions, inViewPrintedEditions] = useInView({ triggerOnce: false })
   const [refChief, inViewChief] = useInView({ triggerOnce: false })
   const [refEvents, inViewEvents] = useInView({ triggerOnce: false })
   const [refSummit, inViewSummit] = useInView({ triggerOnce: false })
   const [refThankYou, inViewThankYou] = useInView({ triggerOnce: false })
 
   const showBlackBackToTopButton =
-    !inViewIntro && !inViewChief && !inViewEvents && !inViewSummit && !inViewThankYou
+    !inViewIntro &&
+    !inViewPrintedEditions &&
+    !inViewChief &&
+    !inViewEvents &&
+    !inViewSummit &&
+    !inViewThankYou
 
   return (
     <>
@@ -85,6 +92,10 @@ export default function AcademyHomePage({ currentMonth }: { currentMonth: Curren
 
         <Suspense fallback={<FullScreenFallback />}>
           <OurResults currentMonth={currentMonth} />
+        </Suspense>
+
+        <Suspense fallback={<FullScreenFallback />}>
+          <PrintedEditions ref={refPrintedEditions} />
         </Suspense>
 
         <Suspense fallback={<FullScreenFallback />}>

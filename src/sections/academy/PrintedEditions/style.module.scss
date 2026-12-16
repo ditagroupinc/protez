@@ -1,0 +1,213 @@
+.section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  background-color: var(--dark);
+  color: var(--white);
+
+  .content .downloadButton {
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 44px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .content .printButton {
+    padding-top: 19px;
+    padding-bottom: 19px;
+  }
+}
+
+.title {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.titleLine {
+  composes: line from '../../../components/SectionTitle/style.module.scss';
+}
+
+.titleAccent {
+  composes: accent from '../../../components/SectionTitle/style.module.scss';
+}
+
+.title .titleLine {
+  font-size: min(90px, 12.5cqw);
+}
+
+.ukrainianTitle .titleLine {
+  font-size: min(90px, 17cqw);
+}
+
+.title .titleAccent {
+  text-transform: uppercase;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  margin-top: 72px;
+  border: var(--whiteBorder);
+  border-radius: 12px;
+}
+
+.cover {
+  position: relative;
+}
+
+.coverImage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  height: calc(100% + 56px);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 48px rgba(255, 255, 255, 0.24));
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  padding: 64px 56px 64px 0;
+}
+
+.guideTitle {
+  max-width: 520px;
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 800;
+}
+
+.guideFormat {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.downloadButtons {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.downloadIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+@media screen and (max-width: 1366px) {
+  .section .content .downloadButton {
+    padding: 20px 24px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .section .content .printButton {
+    padding-top: 19px;
+    padding-bottom: 19px;
+  }
+
+  .guideTitle {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .guideFormat {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover {
+    display: flex;
+    justify-content: center;
+    margin-top: -56px;
+  }
+
+  .coverImage {
+    position: static;
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .content {
+    padding: 8px 48px 48px;
+    text-align: center;
+  }
+
+  .guideTitle {
+    margin: 0 auto;
+  }
+}
+
+/* phone */
+@media screen and (max-width: 600px) {
+  .section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+
+    .content .downloadButton {
+      gap: 8px;
+      padding: 16px 12px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .content .printButton {
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+  }
+
+  .downloadButtons {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .card {
+    margin-top: 64px;
+  }
+
+  .cover {
+    margin-top: -44px;
+  }
+
+  .coverImage {
+    width: 300px;
+  }
+
+  .content {
+    padding: 4px 16px 24px;
+  }
+
+  .guideTitle {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .guideFormat {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .downloadIcon {
+    width: 20px;
+    height: 20px;
+  }
+}

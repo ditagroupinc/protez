@@ -4,6 +4,7 @@ export enum AcademyIDs {
   OurGoals = 'ourGoals',
   Academy = 'academy',
   OurResults = 'ourResults',
+  PrintedEditions = 'printedEditions',
   OurSponsors = 'ourSponsors',
   Chief = 'chief',
   PastAndUpcomingEvents = 'pastAndUpcomingEvents',

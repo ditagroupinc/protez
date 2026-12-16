@@ -69,6 +69,15 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 - [Donate](../src/sections/donate/Donate/index.tsx) містить банківські переходи, Zelle і Donorbox script/iframe. CTA веде на locale-aware `/donate`; платіж виконує зовнішній сервіс.
 - URL заявок розміщені в [Button](../src/components/Button/index.tsx), [Header config](../src/sections/_shared/Header/config.ts), [Academy links](<../app/[locale]/academy/consts/links.ts>) та `apply.formHref` у [children-prosthetics messages](../messages/children-prosthetics.en.json) і UK-парі. Перед зміною URL знайди всі споживачі конкретної форми.
 
+## Друковані видання Academy
+
+[Academy links](<../app/[locale]/academy/consts/links.ts>) → [files worker](../cloudflare/files-worker) → Cloudflare R2 bucket `protez-files` → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx).
+
+- PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний. Обкладинка — у `public/academyPage/printedEditions`.
+- Ключ об'єкта R2 = шлях URL. Ім'я файлу для скачування задає `Content-Disposition`, збережений в об'єкті під час `wrangler r2 object put --remote`; Worker передає його без змін і підтримує Range.
+- Обидві кнопки надсилають одну подію: GTM `printed_edition_download` (`edition_id`, `format`, `locale`) і Vercel Analytics `Printed edition download` (`edition_id`, `format`). `format` — `screen` або `print`.
+- Деплой Worker і завантаження файлів потребують доступу до акаунта Cloudflare, де розміщено bucket.
+
 ## SEO та маршрути
 
 [SEO helpers](../src/lib/seo.ts) → metadata сторінок; перелік sitemap заданий окремо в [app/sitemap.ts](../app/sitemap.ts).

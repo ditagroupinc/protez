@@ -20,6 +20,7 @@
         "ourGoals": "Our Goals",
         "academy": "Academy",
         "ourResults": "Our Results",
+        "printedEditions": "Printed Publications",
         "chief": "Chief",
         "pastAndUpcomingEvents": "Events",
         "academyStudents": "Students",
@@ -164,6 +165,19 @@
           "label": "Summits organized"
         }
       ]
+    },
+    "printedEditions": {
+      "title": {
+        "accent": "Printed",
+        "plain": "Publications"
+      },
+      "guide": {
+        "title": "A Practical Guide for Support Service Specialists",
+        "format": "Digital edition • PDF",
+        "cta": "Download PDF",
+        "printCta": "Download print-ready PDF",
+        "imageAlt": "Cover of A Practical Guide for Support Service Specialists"
+      }
     },
     "chief": {
       "role": "CHIEF MEDICAL OFFICER, CERTIFIED PROSTHETIST AND ORTHOTIST",
