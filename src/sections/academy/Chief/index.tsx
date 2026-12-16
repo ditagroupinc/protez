@@ -63,13 +63,6 @@ const Chief = forwardRef<HTMLDivElement>(function (_, ref) {
             height={959}
             className={styles.image}
           />
-
-          <div className={styles.playBtnWrapper}>
-            <button className={styles.playBtn}>
-              {icons.playText(styles.spin)}
-              {icons.play(styles.playIcon)}
-            </button>
-          </div>
         </div>
       </div>
     </AcademySection>

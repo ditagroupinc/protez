@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import AcademyButton from '@/components/AcademyButton'
 import { Link, persistLocaleChoice, usePathname, useRouter } from '@/lib/i18n'
 
-import { ACADEMY_APPLY_FORM_URL, DONATE_URL } from '@academy/consts/links'
+import { /* ACADEMY_APPLY_FORM_URL, */ DONATE_URL } from '@academy/consts/links'
 
 import { icons } from './icons'
 import style from './style.module.scss'
@@ -59,7 +59,7 @@ const AcademyMenu = ({ ancorLinks, closeMenu }: Props) => {
       </div>
       <div className={style.lowerPart}>
         <div className={style.lowerPartButtonsContainer}>
-          <AcademyButton
+          {/* <AcademyButton
             as="link"
             href={ACADEMY_APPLY_FORM_URL}
             target="_blank"
@@ -69,7 +69,7 @@ const AcademyMenu = ({ ancorLinks, closeMenu }: Props) => {
             className={style.lowerPartButton}
           >
             {t('cta.apply')}
-          </AcademyButton>
+          </AcademyButton> */}
           <AcademyButton
             as="link"
             href={DONATE_URL}

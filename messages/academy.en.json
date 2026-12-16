@@ -8,8 +8,8 @@
       "support": "Support Academy"
     },
     "intro": {
-      "description": "Protez Academy is an educational project of the Protez Foundation in collaboration with Century College and with the participation of specialists from the University of Minnesota and Concordia University",
-      "sponsorsTitle": "Our donors:",
+      "description": "Protez Academy is the educational branch of the Protez Foundation. We run hands-on training for specialists and students and develop educational programs together with Ukrainian and international experts.",
+      "sponsorsTitle": "Donors and Partners:",
       "partnersTitle": "Our partners:",
       "allSponsorsLink": "All sponsors and partners"
     },
@@ -45,9 +45,8 @@
       "terms": "Terms and conditions"
     },
     "mission": {
-      "statement": "Mission: To develop the prosthetics and rehabilitation system in Ukraine through modern education, the integration of international experience, and practical solutions, so that every person after amputation has access to quality, functional, and human-centered recovery.",
+      "statement": "We advance prosthetics, orthotics, and rehabilitation in Ukraine through hands-on training and the exchange of experience with Ukrainian and international specialists. Our goal is for people after amputation to receive quality care that takes their needs and goals into account.",
       "button": "About Academy",
-      "imageAlt": "Mission and values",
       "values": [
         {
           "icon": "support-ukraine.svg",

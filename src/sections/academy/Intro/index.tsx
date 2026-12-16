@@ -17,7 +17,7 @@ import { icons } from './icons'
 import style from './style.module.scss'
 
 import { AcademyIDs } from '@academy/consts'
-import { ACADEMY_APPLY_FORM_URL, DONATE_URL } from '@academy/consts/links'
+import { /* ACADEMY_APPLY_FORM_URL, */ DONATE_URL } from '@academy/consts/links'
 import Slider from '@/islands/SlickCarousel'
 
 const sliderCards = [
@@ -106,7 +106,7 @@ const AcademyIntro = forwardRef<HTMLDivElement>(function (_, ref) {
           </div>
           <p className={style.academyDesc}>{t('intro.description')}</p>
           <div className={style.buttonGroup}>
-            <Button
+            {/* <Button
               as="link"
               href={ACADEMY_APPLY_FORM_URL}
               target={'_blank'}
@@ -115,7 +115,7 @@ const AcademyIntro = forwardRef<HTMLDivElement>(function (_, ref) {
               rel="noopener noreferrer"
             >
               {t('cta.apply')}
-            </Button>
+            </Button> */}
 
             <Button as="link" href={DONATE_URL} variant="secondary-white" size="big">
               {t('cta.support')}

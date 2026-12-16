@@ -35,11 +35,7 @@
 .left {
   max-width: 700px;
   width: 100%;
-}
-
-.image {
-  width: 100%;
-  height: auto;
+  aspect-ratio: 720 / 520;
 }
 
 .card {
@@ -157,17 +153,11 @@
   }
 
   .left {
-    max-width: none;
+    display: none;
   }
 
   .right {
     max-width: none;
-  }
-
-  .image {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
   }
 }
 

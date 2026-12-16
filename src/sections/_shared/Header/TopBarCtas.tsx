@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import Button, { MakeDonationButton } from '@/components/Button'
 import AcademyButton from '@/components/AcademyButton'
 
-import { ACADEMY_APPLY_FORM_URL } from '@academy/consts/links'
+// import { ACADEMY_APPLY_FORM_URL } from '@academy/consts/links'
 
 import { NEED_A_PROTHESIS_URL } from './config'
 
@@ -33,7 +33,7 @@ const AcademyCtas = () => {
 
   return (
     <>
-      <AcademyButton
+      {/* <AcademyButton
         as="link"
         href={ACADEMY_APPLY_FORM_URL}
         target="_blank"
@@ -42,7 +42,7 @@ const AcademyCtas = () => {
         rel="noopener noreferrer"
       >
         {t('cta.apply')}
-      </AcademyButton>
+      </AcademyButton> */}
       <AcademyButton as="link" href="/" variant="secondary-white" size="small">
         {t('header.cta.foundation')}
       </AcademyButton>

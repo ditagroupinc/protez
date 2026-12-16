@@ -64,15 +64,7 @@ const MissionAndValues = forwardRef<HTMLDivElement>(function (_, ref) {
           </Button>
         </div>
 
-        <div className={style.left}>
-          <ProtezImage
-            src="academyPage/mission-and-values.png"
-            alt={t('imageAlt')}
-            width={720}
-            height={520}
-            className={style.image}
-          />
-        </div>
+        <div className={style.left} />
       </div>
 
       <TextAppearanceWrapper className={style.sliderWrapper}>
