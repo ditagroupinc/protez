@@ -1,8 +1,19 @@
 'use client'
 
-import type { HTMLAttributes, ReactNode } from 'react'
+import { useState, type HTMLAttributes, type ReactNode } from 'react'
 import { useInView } from 'react-intersection-observer'
 import style from './style.module.scss'
+
+const VISIBLE_SHARE = 0.8
+const THRESHOLDS = Array.from({ length: 21 }, (_, step) => step / 20)
+
+const isMostlyVisible = ({
+  intersectionRatio,
+  intersectionRect,
+  rootBounds,
+}: IntersectionObserverEntry) =>
+  intersectionRatio >= VISIBLE_SHARE ||
+  (rootBounds !== null && intersectionRect.height >= rootBounds.height * VISIBLE_SHARE)
 
 interface TextAppearanceWrapperProps extends HTMLAttributes<HTMLDivElement> {
   reverse?: boolean
@@ -17,8 +28,15 @@ export const TextAppearanceWrapper = ({
   className,
   ...rest
 }: TextAppearanceWrapperProps) => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.8 })
-  const visible = isDisabled || inView
+  const [appeared, setAppeared] = useState(false)
+  const { ref } = useInView({
+    threshold: THRESHOLDS,
+    skip: isDisabled || appeared,
+    onChange: (_, entry) => {
+      if (isMostlyVisible(entry)) setAppeared(true)
+    },
+  })
+  const visible = isDisabled || appeared
   const classes = [style.wrapper, reverse && style.reverse, visible && style.visible, className]
     .filter(Boolean)
     .join(' ')
