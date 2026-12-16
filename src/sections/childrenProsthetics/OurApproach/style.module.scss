@@ -15,7 +15,7 @@
 }
 
 .head h2 {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -54,7 +54,7 @@
 }
 
 .missionBig {
-  font-family: 'Playfair Display', 'Nunito Sans', serif;
+  font-family: var(--font-playfair-display-italic), serif;
   font-style: italic;
   font-weight: 700;
   font-size: 24px;

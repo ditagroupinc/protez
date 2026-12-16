@@ -27,7 +27,7 @@
 .card h3 {
   color: var(--forest);
   margin: 0;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -73,7 +73,7 @@
   font-size: 16px;
   color: var(--lavender);
   font-style: italic;
-  font-family: 'Playfair Display', 'Nunito Sans', serif;
+  font-family: var(--font-playfair-display-italic), serif;
 }
 
 .zelle p {

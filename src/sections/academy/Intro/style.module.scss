@@ -121,7 +121,7 @@
 }
 .greyTitle {
   color: var(--white, #fff);
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-size: 20px;
   font-style: normal;
   opacity: 0.5;

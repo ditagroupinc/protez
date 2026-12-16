@@ -15,4 +15,5 @@ export const nunitoSans = Nunito_Sans({
 // reworked.
 export const playfairDisplayItalic = localFont({
   src: '../public/fonts/PlayfairDisplay-Italic.ttf',
+  variable: '--font-playfair-display-italic',
 })

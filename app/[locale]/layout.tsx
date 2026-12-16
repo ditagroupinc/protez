@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation'
 
 import FacebookPixelEvents from '@/components/FacebookPixelEvents'
 import LanguageSelectionModal from '@/components/LanguageSelectionModal'
-import { nunitoSans } from '../fonts'
+import { nunitoSans, playfairDisplayItalic } from '../fonts'
 import { routing, type Locale } from '@/lib/i18n'
 import { SITE_URL, buildAlternates, localeUrl } from '@/lib/seo'
 
@@ -134,7 +134,10 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale === 'uk' ? 'uk' : 'en'} className={nunitoSans.className}>
+    <html
+      lang={locale === 'uk' ? 'uk' : 'en'}
+      className={`${nunitoSans.className} ${nunitoSans.variable} ${playfairDisplayItalic.variable}`}
+    >
       <head>
         <Script
           id="ld-org"

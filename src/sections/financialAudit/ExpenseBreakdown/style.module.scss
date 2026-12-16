@@ -83,7 +83,7 @@
 }
 
 .donutAmt {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-weight: 800;
   font-size: 22px;
   color: var(--forest);

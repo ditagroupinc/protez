@@ -36,7 +36,7 @@
 .table thead th {
   background: var(--light-grey);
   color: var(--forest-dim);
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-weight: 700;
   font-size: 13px;
   text-transform: uppercase;

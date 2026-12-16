@@ -49,7 +49,7 @@
 .title {
   margin: 0 0 6px;
   color: var(--forest);
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
   font-weight: 800;
   font-size: 20px;
   line-height: 28px;
