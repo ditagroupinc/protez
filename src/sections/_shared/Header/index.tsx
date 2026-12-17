@@ -51,6 +51,7 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
   const router = useRouter()
   const pathname = usePathname()
   const isHomePage = variant === 'home' && pathname === '/'
+  const isAcademy = variant === 'academy' || variant === 'academyGeneral'
   const [pastHero, setPastHero] = useState(false)
   const [, startTransition] = useTransition()
 
@@ -106,7 +107,7 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
   const toggleHeader = () => setHeaderIsOpened(prev => !prev)
   const closeMenu = () => setHeaderIsOpened(false)
 
-  const logoHref = ancorLinks ? `#${cfg.homeAnchor}` : variant === 'academy' ? '/academy' : '/'
+  const logoHref = ancorLinks ? `#${cfg.homeAnchor}` : isAcademy ? '/academy' : '/'
 
   const renderSideMenu = () => {
     if (resolvedSideMenu === 'home') {
@@ -126,7 +127,7 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
     }
 
     if (resolvedSideMenu === 'general') {
-      return <GeneralMenu accent={cfg.accent} closeMenu={closeMenu} />
+      return <GeneralMenu accent={cfg.accent} closeMenu={closeMenu} linkToAcademy={isAcademy} />
     }
 
     return null
@@ -214,7 +215,7 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
         </div>
       )}
 
-      {variant === 'academy' && (
+      {isAcademy && (
         <SocialMediaLinks
           color="blue"
           className={`${style.desktopSocialMedia} ${headerIsOpened ? ' hidden' : ''}`}

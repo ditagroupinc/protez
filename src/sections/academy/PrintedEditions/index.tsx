@@ -21,7 +21,12 @@ const EDITION_ID = 'practical-guide'
 
 type DownloadFormat = 'screen' | 'print'
 
-const PrintedEditions = forwardRef<HTMLDivElement>(function (_, ref) {
+type PrintedEditionsProps = { revealOnScroll?: boolean }
+
+const PrintedEditions = forwardRef<HTMLDivElement, PrintedEditionsProps>(function (
+  { revealOnScroll = true },
+  ref
+) {
   const t = useTranslations('academy.printedEditions')
   const locale = useLocale()
 
@@ -37,7 +42,7 @@ const PrintedEditions = forwardRef<HTMLDivElement>(function (_, ref) {
 
   return (
     <AcademySection ref={ref} id={AcademyIDs.PrintedEditions} className={style.section}>
-      <TextAppearanceWrapper className={style.titleWrapper}>
+      <TextAppearanceWrapper className={style.titleWrapper} isDisabled={!revealOnScroll}>
         <SectionTitle className={`${style.title} ${locale === 'uk' ? style.ukrainianTitle : ''}`}>
           <span
             className={`${style.titleLine} ${style.titleAccent} ${playfairDisplayItalic.className}`}
@@ -60,7 +65,7 @@ const PrintedEditions = forwardRef<HTMLDivElement>(function (_, ref) {
           />
         </div>
 
-        <TextAppearanceWrapper className={style.content}>
+        <TextAppearanceWrapper className={style.content} isDisabled={!revealOnScroll}>
           <h3 className={style.guideTitle}>{t('guide.title')}</h3>
           <p className={style.guideFormat}>{t('guide.format')}</p>
           <div className={style.downloadButtons}>

@@ -13,6 +13,7 @@ const routes: RouteConfig[] = [
   { path: '/academy', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/academy/about', changeFrequency: 'yearly', priority: 0.4 },
   { path: '/academy/terms-conditions', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/academy/printed-publications', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/donate', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/dytyache-protezuvannya', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/financial-audit', changeFrequency: 'monthly', priority: 0.6 },

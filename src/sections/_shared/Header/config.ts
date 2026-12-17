@@ -2,7 +2,8 @@ import { icons } from './icons'
 import { ProtezIDs, ChildrenProstheticsIDs, FinancialAuditIDs } from '@/consts'
 import { AcademyIDs } from '@academy/consts'
 
-export type HeaderVariant = 'home' | 'academy' | 'childrenProsthetics' | 'general'
+export type HeaderVariant =
+  'home' | 'academy' | 'academyGeneral' | 'childrenProsthetics' | 'general'
 export type HeaderSideMenu =
   'home' | 'academy' | 'general' | 'financialAudit' | 'childrenProsthetics' | 'none'
 
@@ -19,6 +20,11 @@ export const headerConfig: Record<HeaderVariant, VariantConfig> = {
     homeAnchor: ProtezIDs.Hero,
   },
   academy: {
+    accent: 'blue',
+    logoRender: icons.academyPage.logo,
+    homeAnchor: AcademyIDs.Intro,
+  },
+  academyGeneral: {
     accent: 'blue',
     logoRender: icons.academyPage.logo,
     homeAnchor: AcademyIDs.Intro,

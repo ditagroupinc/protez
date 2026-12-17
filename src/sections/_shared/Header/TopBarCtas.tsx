@@ -7,14 +7,20 @@ import AcademyButton from '@/components/AcademyButton'
 
 // import { ACADEMY_APPLY_FORM_URL } from '@academy/consts/links'
 
-import { NEED_A_PROTHESIS_URL } from './config'
+import { HeaderVariant, NEED_A_PROTHESIS_URL } from './config'
 
-const HomeCtas = ({ darkText }: { darkText: boolean }) => {
+const HomeCtas = ({
+  darkText,
+  donationVariant,
+}: {
+  darkText: boolean
+  donationVariant?: 'primary-teal' | 'primary-blue'
+}) => {
   const t = useTranslations('shared.header')
 
   return (
     <>
-      <MakeDonationButton size="small" />
+      <MakeDonationButton size="small" variant={donationVariant} />
       <Button
         as="link"
         href={NEED_A_PROTHESIS_URL}
@@ -95,10 +101,12 @@ const TopBarCtas = ({
   variant,
   darkText = false,
 }: {
-  variant: 'home' | 'academy' | 'childrenProsthetics' | 'general'
+  variant: HeaderVariant
   darkText?: boolean
 }) => {
   if (variant === 'academy') return <AcademyCtas />
+  if (variant === 'academyGeneral')
+    return <HomeCtas darkText={false} donationVariant="primary-blue" />
   if (variant === 'childrenProsthetics') return <ChildrenProstheticsCtas />
   if (variant === 'general') return <GeneralCtas />
 

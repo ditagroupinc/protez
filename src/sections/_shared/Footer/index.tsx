@@ -16,17 +16,19 @@ import { Body } from '@/components/Typography'
 import { forwardRef } from 'react'
 
 type FooterLayout = 'protezPage' | 'academyPage' | 'childrenProstheticsPage'
+type FooterAccent = 'red' | 'blue' | 'teal'
+type FooterProps = { layout: FooterLayout; accent?: FooterAccent }
 
-const accentByLayout: Record<FooterLayout, 'red' | 'blue' | 'teal'> = {
+const accentByLayout: Record<FooterLayout, FooterAccent> = {
   protezPage: 'teal',
   academyPage: 'blue',
   childrenProstheticsPage: 'teal',
 }
 
-const Footer = forwardRef<HTMLDivElement, { layout: FooterLayout }>(function ({ layout }, ref) {
+const Footer = forwardRef<HTMLDivElement, FooterProps>(function ({ layout, accent }, ref) {
   const locale = useLocale()
   const t = useTranslations('shared.footer')
-  const accentColor = accentByLayout[layout]
+  const accentColor = accent ?? accentByLayout[layout]
 
   return (
     <footer ref={ref} id={ProtezIDs.Footer} className={style.footer}>
@@ -78,13 +80,7 @@ const Footer = forwardRef<HTMLDivElement, { layout: FooterLayout }>(function ({ 
                   <Button as="link" href="/donate" variant="primary-black" size="normal">
                     {t('giveHope')}
                   </Button>
-                  <Button
-                    as="link"
-                    href="https://forms.gle/WUVBvfZhYJsanGVbA"
-                    target="_blank"
-                    variant="secondary-white"
-                    size="normal"
-                  >
+                  <Button as="link" href="/academy" variant="secondary-white" size="normal">
                     {t('protezAcademy')}
                   </Button>
                 </>

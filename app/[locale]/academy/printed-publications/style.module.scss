@@ -1,0 +1,8 @@
+.main {
+  padding-top: 100px;
+  background-color: var(--dark);
+
+  @media (max-width: 1024px) {
+    padding-top: 115px;
+  }
+}

@@ -71,7 +71,7 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 
 ## Друковані видання Academy
 
-[Academy links](<../app/[locale]/academy/consts/links.ts>) → [files worker](../cloudflare/files-worker) → Cloudflare R2 bucket `protez-files` → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx).
+[Academy links](<../app/[locale]/academy/consts/links.ts>) → [files worker](../cloudflare/files-worker) → Cloudflare R2 bucket `protez-files` → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/printed-publications/page.tsx>).
 
 - PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний. Обкладинка — у `public/academyPage/printedEditions`.
 - Ключ об'єкта R2 = шлях URL. Ім'я файлу для скачування задає `Content-Disposition`, збережений в об'єкті під час `wrangler r2 object put --remote`; Worker передає його без змін і підтримує Range.
