@@ -43,7 +43,7 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 
 ## Річна фінансова звітність
 
-[Аудиторські PDF](../public/documents/financialAudit) → [financialAudit/data.ts](../src/sections/financialAudit/data.ts) → `getYearData` → секції [financialAudit](../src/sections/financialAudit).
+Аудиторські PDF у [Google Drive](#pdf-у-google-drive) → [financialAudit/data.ts](../src/sections/financialAudit/data.ts) → `getYearData` → секції [financialAudit](../src/sections/financialAudit).
 
 - Річні аудиторські дані та поточні маркетингові лічильники мають окремі джерела. Змінюй фінансові суми за відповідним PDF і методологією, описаною біля категорій у `data.ts`.
 - Category percentages обчислюються від `TOTAL_EXPENSES`; revenue зберігається окремо. Сума category USD має відповідати expenses відповідного року.
@@ -69,15 +69,23 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 - [Donate](../src/sections/donate/Donate/index.tsx) містить банківські переходи, Zelle і Donorbox script/iframe. CTA веде на locale-aware `/donate`; платіж виконує зовнішній сервіс.
 - URL заявок розміщені в [Button](../src/components/Button/index.tsx), [Header config](../src/sections/_shared/Header/config.ts), [Academy links](<../app/[locale]/academy/consts/links.ts>) та `apply.formHref` у [children-prosthetics messages](../messages/children-prosthetics.en.json) і UK-парі. Перед зміною URL знайди всі споживачі конкретної форми.
 
+## PDF у Google Drive
+
+Друковані видання Academy лежать у папці `protez` у корені Google Drive, аудиторські звіти — у її підпапці `financialAudit`, установчі документи Academy — у `foundingDocuments`.
+
+- PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний.
+- `*.workers.dev` блокують мережеві фільтри частини користувачів, тому [files worker](../cloudflare/files-worker) і R2 bucket `protez-files` не використовуються, доки файли не віддаються з власного домену.
+- Деплой Worker і завантаження файлів потребують доступу до акаунта Cloudflare, де розміщено bucket.
+- Посилання на скачування будує [googleDriveDownloadUrl](../src/lib/googleDrive.ts): `drive.usercontent.google.com/download` з `confirm=t`, бо без нього Drive показує файлам понад ~100 MB сторінку попередження про віруси. Ім'я файлу для скачування — назва файлу в Drive.
+- Установчі документи відкриваються на перегляд: `file` у `academy.foundingDocuments.documents` EN/UK — посилання `drive.google.com/file/d/<id>/view`.
+- Доступ до кожного PDF — «Будь-хто, хто має посилання»; папки лишаються приватними.
+
 ## Друковані видання Academy
 
-[Academy links](<../app/[locale]/academy/consts/links.ts>) → Google Drive → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/(no-menu)/printed-publications/page.tsx>).
+[Academy links](<../app/[locale]/academy/consts/links.ts>) → [Google Drive](#pdf-у-google-drive) → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/(no-menu)/printed-publications/page.tsx>).
 
-- PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний. Обкладинка — у `public/academyPage/printedEditions`.
-- `*.workers.dev` блокують мережеві фільтри частини користувачів, тому [files worker](../cloudflare/files-worker) і R2 bucket `protez-files` не використовуються, доки файли не віддаються з власного домену.
-- Посилання ведуть на `drive.usercontent.google.com/download` з `confirm=t`: без нього Drive показує файлам понад ~100 MB сторінку попередження про віруси. Ім'я файлу для скачування — назва файлу в Drive; доступ — «Будь-хто, хто має посилання».
+- Обкладинка — у `public/academyPage/printedEditions`.
 - Обидві кнопки надсилають одну подію: GTM `printed_edition_download` (`edition_id`, `format`, `locale`) і Vercel Analytics `Printed edition download` (`edition_id`, `format`). `format` — `screen` або `print`.
-- Деплой Worker і завантаження файлів потребують доступу до акаунта Cloudflare, де розміщено bucket.
 
 ## SEO та маршрути
 

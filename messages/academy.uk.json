@@ -115,31 +115,31 @@
           "id": "edr-extract",
           "title": "Виписка з ЄДР",
           "description": "Витяг з Єдиного державного реєстру юридичних осіб.",
-          "file": "/documents/foundingDocuments/edr-extract.pdf"
+          "file": "https://drive.google.com/file/d/1D0BxCm1aP7go3zABKiYwVriH1iTWzshj/view"
         },
         {
           "id": "conflict-of-interest",
           "title": "Заява про відсутність конфлікту інтересів",
           "description": "Заява ГО «ПРОТЕЗ АКАДЕМІЯ» про відсутність конфлікту інтересів.",
-          "file": "/documents/foundingDocuments/conflict-of-interest.pdf"
+          "file": "https://drive.google.com/file/d/1Tc0Y1ieiQUrN5KNXSIxbsPp0RLC6H0kJ/view"
         },
         {
           "id": "intent-statement",
           "title": "Заява про намір",
           "description": "Офіційна заява про наміри діяльності організації.",
-          "file": "/documents/foundingDocuments/intent-statement.pdf"
+          "file": "https://drive.google.com/file/d/1a_5cT8U9osjqAlVIMUkMKXbcq1SoeLBX/view"
         },
         {
           "id": "methodology",
           "title": "Методологія ГО «ПРОТЕЗ АКАДЕМІЯ»",
           "description": "Методологічні засади освітньої та практичної діяльності.",
-          "file": "/documents/foundingDocuments/methodology.pdf"
+          "file": "https://drive.google.com/file/d/1vfYYx_mKxmusUrUJ1_tK14nkVMS9crwj/view"
         },
         {
           "id": "assessment-regulations",
           "title": "Положення про оцінку",
           "description": "Регламент оцінювання результатів навчання та компетенцій.",
-          "file": "/documents/foundingDocuments/assessment-regulations.pdf"
+          "file": "https://drive.google.com/file/d/1m09P3JhyoVYFd7IVdVcvQfsUVVYgZWUq/view"
         }
       ]
     },

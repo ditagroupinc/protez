@@ -3,6 +3,8 @@
 // so the donut, the allocation bars and the comparison table can never drift
 // apart. Revenue is tracked separately and never feeds a percentage.
 
+import { googleDriveDownloadUrl } from '@/lib/googleDrive'
+
 export type LocalizedText = {
   en: string
   uk: string
@@ -33,11 +35,11 @@ export const AUDIT_YEARS = [2022, 2023, 2024, 2025] as const
 
 export const DEFAULT_YEAR = 2024
 
-// Audited statements live in public/documents/financialAudit; 2025 is not out yet.
+// Audited statements live in Google Drive; 2025 is not out yet.
 const REPORT_PDF: Record<number, string> = {
-  2022: '/documents/financialAudit/2022-audited-fs.pdf',
-  2023: '/documents/financialAudit/2023-audited-fs.pdf',
-  2024: '/documents/financialAudit/2024-audited-fs.pdf',
+  2022: googleDriveDownloadUrl('1yiznO1D791qRpw9R72o1emOIDNvIrOg2'),
+  2023: googleDriveDownloadUrl('1SJhdE_WKsuTlVlEjHThXIObmp6kfpMUJ'),
+  2024: googleDriveDownloadUrl('1HjhzdAd4IvjQnFAqj-kJ2KxQzSW8XVAd'),
 }
 
 // Expense categories in the same order as `financialAudit.breakdown.categories`
