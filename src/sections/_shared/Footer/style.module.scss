@@ -1,7 +1,3 @@
-.fullWidth {
-  width: 100%;
-}
-
 .footer {
   --home-heading-color: var(--white);
 
@@ -11,26 +7,18 @@
 }
 
 .footerTop {
+  display: flex;
+  align-items: center;
+  min-height: 550px;
   color: var(--white);
-  padding: 140px var(--section-padding-horizontal);
-  &.red {
-    background-color: var(--red);
-  }
-  &.blue {
-    background-color: var(--blue);
-  }
-  &.teal {
+  padding: 100px var(--section-padding-horizontal);
+
+  &.foundation {
     background-color: var(--teal-dark);
   }
 
-  &.childrenProstheticsPage {
-    padding-left: 40px;
-    padding-right: 40px;
-
-    .footerTopContent {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+  &.academy {
+    background-color: var(--blue);
   }
 }
 
@@ -50,11 +38,14 @@
 
 .titleLine {
   composes: line from '../../../components/SectionTitle/style.module.scss';
-  font-size: min(var(--mobile-home-heading-max-size, var(--desktop-home-heading-max-size, 90px)), 13cqw);
 }
 
 .titleAccent {
   composes: accent from '../../../components/SectionTitle/style.module.scss';
+}
+
+.title .titleLine {
+  font-size: min(var(--mobile-home-heading-max-size, var(--desktop-home-heading-max-size, 90px)), 13cqw);
 }
 
 .ukrainianTitle .titleLine {
@@ -91,6 +82,10 @@
 }
 
 .footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
   background-color: var(--black);
   color: var(--white);
   font-size: 14px;
@@ -98,6 +93,11 @@
   text-align: center;
   line-height: 22px;
   padding: 12px;
+}
+
+.termsLink {
+  text-decoration: underline;
+  text-underline-position: from-font;
 }
 
 @media (max-width: 1024px) {
@@ -108,13 +108,9 @@
 
 @media screen and (max-width: 800px) {
   .footerTop {
+    min-height: 0;
     padding-top: 60px;
     padding-bottom: 60px;
-
-    &.childrenProstheticsPage {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
   }
 
   .footerTopContent {

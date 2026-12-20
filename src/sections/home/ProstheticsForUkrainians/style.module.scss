@@ -24,6 +24,9 @@
 
 .titleLine {
   composes: line from "../../../components/SectionTitle/style.module.scss";
+}
+
+.title .titleLine {
   display: flex;
   align-items: baseline;
   gap: 0.16em;

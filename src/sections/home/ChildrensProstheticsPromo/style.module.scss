@@ -30,6 +30,9 @@
 
 .titleLine {
   composes: line from "../../../components/SectionTitle/style.module.scss";
+}
+
+.title .titleLine {
   font-size: min(var(--mobile-home-heading-max-size, 64px), 12cqw);
 }
 
