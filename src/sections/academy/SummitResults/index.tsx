@@ -60,10 +60,10 @@ const SummitResults = forwardRef<HTMLDivElement>(function (_, ref) {
         {!isPlaying && (
           <>
             <ProtezImage
-              src="academyPage/summitResults/summitResults.png"
+              src="academyPage/summitResults/summitResults.jpg"
               alt={t('imageAlt')}
-              width={2680}
-              height={2010}
+              width={2000}
+              height={1500}
               className={styles.videoOverlay}
             />
 

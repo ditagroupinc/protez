@@ -51,7 +51,7 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'valentynaPavsyukova.png',
+    photo: 'valentynaPavsyukova.webp',
     links: {
       facebook: { icon: 'facebook', href: 'https://www.facebook.com/valentyna.pavsyukova/' },
       instagram: { icon: 'instagram', href: 'https://www.instagram.com/valentyna_pavsyukova/' },
@@ -59,7 +59,7 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'andreyMadan.png',
+    photo: 'andreyMadan.webp',
     links: {
       facebook: { icon: 'facebook', href: 'https://www.facebook.com/profile.php?id=13740119' },
       instagram: { icon: 'instagram', href: 'https://www.instagram.com/andrey.madan.mn/' },
@@ -68,13 +68,13 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'ivannaGradniar.png',
+    photo: 'ivannaGradniar.webp',
     links: {
       email: { icon: 'email', href: 'mailto:aivanna@protezfoundation.com' },
     },
   },
   {
-    photo: 'mykolaSarazhynskyy.png',
+    photo: 'mykolaSarazhynskyy.webp',
     links: {
       facebook: { icon: 'facebook', href: 'https://www.facebook.com/mykola.sarazhynskyy' },
       linkedin: { icon: 'linkedin', href: 'https://www.linkedin.com/in/mykolasarazhynskyy/' },
@@ -82,7 +82,7 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'tolyDzyuba.png',
+    photo: 'tolyDzyuba.webp',
     links: {
       linkedin: { icon: 'linkedin', href: 'https://www.linkedin.com/in/anatoliy-dzyuba-71880789/' },
       instagram: { icon: 'instagram', href: 'https://www.instagram.com/tolydzyuba/?hl=en' },
@@ -90,7 +90,7 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'ruslanSychov.png',
+    photo: 'ruslanSychov.webp',
     links: {
       facebook: { icon: 'facebook', href: 'https://www.facebook.com/ruslan.sychov' },
       instagram: { icon: 'instagram', href: 'https://www.instagram.com/ruslan.sychov/' },
@@ -99,17 +99,17 @@ const membersMeta: MemberMeta[] = [
     },
   },
   {
-    photo: 'zhannaDzyuba.png',
+    photo: 'zhannaDzyuba.webp',
     links: {},
   },
   {
-    photo: 'neliaSerianikova.png',
+    photo: 'neliaSerianikova.webp',
     links: {
       email: { icon: 'email', href: 'mailto:nelia@protezfoundation.com' },
     },
   },
   {
-    photo: 'pavloKurynytskyi.png',
+    photo: 'pavloKurynytskyi.webp',
     links: {
       facebook: {
         icon: 'facebook',

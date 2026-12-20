@@ -56,7 +56,7 @@ const PrintedEditions = forwardRef<HTMLDivElement, PrintedEditionsProps>(functio
       <div className={style.card}>
         <div className={style.cover}>
           <ProtezImage
-            src="academyPage/printedEditions/practical-guide.png"
+            src="academyPage/printedEditions/practical-guide.webp"
             alt={t('guide.imageAlt')}
             width={1199}
             height={1312}

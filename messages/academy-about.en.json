@@ -35,9 +35,9 @@
   },
   "weTrain": {
     "items": [
-      { "image": "academyPage/practiceSessions/practice0.png", "text": "Preparatory stage" },
+      { "image": "academyPage/practiceSessions/practice0.jpg", "text": "Preparatory stage" },
       {
-        "image": "academyPage/practiceSessions/practice1.png",
+        "image": "academyPage/practiceSessions/practice1.jpg",
         "text": "Diagnostic (test) socket"
       },
       {

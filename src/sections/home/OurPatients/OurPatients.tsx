@@ -23,7 +23,7 @@ interface OurPatientsSection {
 }
 
 const ourPatientsSection: OurPatientsSection = {
-  patients: ['ourPatientsSlide1.png', 'ourPatientsSlide2.png', 'ourPatientsSlide3.png'],
+  patients: ['ourPatientsSlide1.jpg', 'ourPatientsSlide2.jpg', 'ourPatientsSlide3.jpg'],
 }
 
 const OurPatients = () => {

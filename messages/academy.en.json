@@ -184,25 +184,25 @@
     "academyGallery": {
       "imageAlt": "picture of Protez Academy students and teachers",
       "cards": [
-        "academyPage/academy/academyCard0.png",
-        "academyPage/academy/academyCard1.png",
+        "academyPage/academy/academyCard0.jpg",
+        "academyPage/academy/academyCard1.jpg",
         "academyPage/academy/academyCard2video.mp4",
-        "academyPage/academy/academyCard3.png",
+        "academyPage/academy/academyCard3.jpg",
         "academyPage/academy/academyCard4video.mp4",
-        "academyPage/academy/academyCard5.png",
-        "academyPage/academy/academyCard6.png"
+        "academyPage/academy/academyCard5.jpg",
+        "academyPage/academy/academyCard6.jpg"
       ]
     },
     "academyStudents": {
       "imageAlt": "photo of students of Protez Academy",
       "cards": [
-        "academyPage/students/studentCard0.png",
-        "academyPage/students/studentCard1.png",
-        "academyPage/students/studentCard2.png",
-        "academyPage/students/studentCard3.png",
-        "academyPage/students/studentCard4.png",
-        "academyPage/students/studentCard5.png",
-        "academyPage/students/studentCard6.png"
+        "academyPage/students/studentCard0.jpg",
+        "academyPage/students/studentCard1.jpg",
+        "academyPage/students/studentCard2.jpg",
+        "academyPage/students/studentCard3.jpg",
+        "academyPage/students/studentCard4.jpg",
+        "academyPage/students/studentCard5.jpg",
+        "academyPage/students/studentCard6.jpg"
       ]
     },
     "amputeeRehab": {
@@ -233,42 +233,42 @@
       "items": [
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-06-13",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"
         },
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-06-13",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"
         },
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-06-06",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"
         },
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-05-16",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"
         },
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-05-30",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"
         },
         {
           "link": "https://forms.gle/7mvF3ramTzeKoJSB6",
-          "photo": "academyPage/events/academyEvent0.png",
+          "photo": "academyPage/events/academyEvent0.webp",
           "date": "2026-05-30",
           "title": "Therapeutic exercises: a modern approach to designing sessions",
           "location": "Kyiv"

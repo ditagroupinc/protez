@@ -61,7 +61,7 @@ export default function ProtezHomePage({
             <Hero />
 
             <ProtezImage
-              src={`flag-usa.png`}
+              src={`flag-usa.webp`}
               alt={t('alts.americanFlag')}
               priority
               width={1306}

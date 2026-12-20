@@ -36,9 +36,9 @@
   },
   "weTrain": {
     "items": [
-      { "image": "academyPage/practiceSessions/practice0.png", "text": "Підготовчий етап" },
+      { "image": "academyPage/practiceSessions/practice0.jpg", "text": "Підготовчий етап" },
       {
-        "image": "academyPage/practiceSessions/practice1.png",
+        "image": "academyPage/practiceSessions/practice1.jpg",
         "text": "Діагностична (тестова) гільза"
       },
       {
