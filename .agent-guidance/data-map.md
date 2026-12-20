@@ -71,10 +71,11 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 
 ## Друковані видання Academy
 
-[Academy links](<../app/[locale]/academy/consts/links.ts>) → [files worker](../cloudflare/files-worker) → Cloudflare R2 bucket `protez-files` → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/printed-publications/page.tsx>).
+[Academy links](<../app/[locale]/academy/consts/links.ts>) → Google Drive → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/printed-publications/page.tsx>).
 
 - PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний. Обкладинка — у `public/academyPage/printedEditions`.
-- Ключ об'єкта R2 = шлях URL. Ім'я файлу для скачування задає `Content-Disposition`, збережений в об'єкті під час `wrangler r2 object put --remote`; Worker передає його без змін і підтримує Range.
+- `*.workers.dev` блокують мережеві фільтри частини користувачів, тому [files worker](../cloudflare/files-worker) і R2 bucket `protez-files` не використовуються, доки файли не віддаються з власного домену.
+- Посилання ведуть на `drive.usercontent.google.com/download` з `confirm=t`: без нього Drive показує файлам понад ~100 MB сторінку попередження про віруси. Ім'я файлу для скачування — назва файлу в Drive; доступ — «Будь-хто, хто має посилання».
 - Обидві кнопки надсилають одну подію: GTM `printed_edition_download` (`edition_id`, `format`, `locale`) і Vercel Analytics `Printed edition download` (`edition_id`, `format`). `format` — `screen` або `print`.
 - Деплой Worker і завантаження файлів потребують доступу до акаунта Cloudflare, де розміщено bucket.
 
