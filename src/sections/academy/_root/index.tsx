@@ -18,7 +18,7 @@ const PrintedEditions = lazy(() => import('../PrintedEditions'))
 const SpecialThanksToAllOurPartners = lazy(
   () => import('@/sections/_shared/SpecialThanksToAllOurPartners')
 )
-const Footer = lazy(() => import('@/sections/_shared/AcademyFooter'))
+const Footer = lazy(() => import('@/sections/_shared/Footer'))
 const Chief = lazy(() => import('../Chief'))
 const AmputeeRehab = lazy(() => import('../AmputeeRehab'))
 const SummitResults = lazy(() => import('../SummitResults'))
@@ -136,7 +136,7 @@ export default function AcademyHomePage({ currentMonth }: { currentMonth: Curren
       </main>
 
       <Suspense fallback={<FullScreenFallback />}>
-        <Footer ref={refThankYou} />
+        <Footer ref={refThankYou} variant="academy" />
       </Suspense>
     </>
   )

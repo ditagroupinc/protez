@@ -18,8 +18,6 @@ const routes: RouteConfig[] = [
   { path: '/dytyache-protezuvannya', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/financial-audit', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/partners', changeFrequency: 'monthly', priority: 0.5 },
-  { path: '/stories/vadym-fedorov', changeFrequency: 'yearly', priority: 0.5 },
-  { path: '/stories/artem-svergun', changeFrequency: 'yearly', priority: 0.5 },
 ]
 
 const enUrl = (path: string) => `${BASE}${path}`

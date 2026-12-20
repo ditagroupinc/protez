@@ -207,7 +207,7 @@ export default function Donate() {
           </div>
         </Section>
       </main>
-      <Footer layout="protezPage" />
+      <Footer variant="foundation" />
     </>
   )
 }

@@ -138,7 +138,7 @@ export default function ProtezHomePage({
         </SuspenseSection> */}
 
         <SuspenseSection>
-          <Footer layout="protezPage" />
+          <Footer variant="foundation" />
         </SuspenseSection>
       </main>
     </>

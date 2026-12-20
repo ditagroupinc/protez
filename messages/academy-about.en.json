@@ -18,15 +18,6 @@
     },
     "phone": "+1 612-772-4777"
   },
-  "footer": {
-    "nonprofit": "Nonprofit organization 501(c)(3) EIN: 88-2437069",
-    "legalAddressLabel": "Legal address:",
-    "legalAddress": "Kyiv, 7/11 Khreshchatyk Street",
-    "phone": "+38 050 984 33 56",
-    "email": "info@protezacademy.org",
-    "copyright": "2026 © Made by DITA GROUP Inc.",
-    "terms": "Terms and conditions"
-  },
   "mission": {
     "statement": "We are building an educational platform where knowledge turns into practice. Our programs combine a theoretical foundation with hands-on work on prosthetic models and various types of specialized equipment — exactly as it happens in real-world conditions when working with patients.",
     "imageAlt": "About us"

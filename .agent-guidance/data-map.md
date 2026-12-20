@@ -39,7 +39,7 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 
 - Значення лічильників живуть у messages; [getCurrentMonth](../src/lib/date.ts) → [useStatsRange](../src/hooks/useStatsRange.ts) змінює лише підпис періоду, використовуючи UTC-місяць.
 - [PritezFoundationNews](../src/sections/home/PritezFoundationNews/PritezFoundationNews.tsx) читає `home.pritezFoundationNews` із messages; це окреме джерело від WordPress Events.
-- [Veterans](../src/sections/home/Veterans/Veterans.tsx) зіставляє `home.veterans.items` EN/UK із `veteransMeta` за індексом. Фото — статичні імпорти з `public/protezPage/veterans`, розміри визначає Next Image. Ім’я та прізвище — текстовий H2; `ageRank` лишається в перекладах, але не рендериться. Наявність `videoLink` вмикає [StoryVideoButton](../src/sections/home/Veterans/StoryVideoButton.tsx): круговий HTML/CSS-напис із `home.veterans.videoButton` та `{name}`. Відсутній LinkedIn не рендериться.
+- [Veterans](../src/sections/home/Veterans/Veterans.tsx) зіставляє `home.veterans.items` EN/UK із `veteransMeta` за індексом. Фото — статичні імпорти з `public/protezPage/veterans`, розміри визначає Next Image. Ім’я та прізвище — текстовий H2; `ageRank` лишається в перекладах, але не рендериться. Наявність `videoLink` вмикає [StoryVideoButton](../src/sections/home/Veterans/StoryVideoButton.tsx): круговий HTML/CSS-напис із `home.veterans.videoButton` та `{name}`. Відсутні LinkedIn чи Facebook не рендеряться.
 
 ## Річна фінансова звітність
 
@@ -71,7 +71,7 @@ ID секції → [Header config](../src/sections/_shared/Header/config.ts) �
 
 ## Друковані видання Academy
 
-[Academy links](<../app/[locale]/academy/consts/links.ts>) → Google Drive → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/printed-publications/page.tsx>).
+[Academy links](<../app/[locale]/academy/consts/links.ts>) → Google Drive → [PrintedEditions](../src/sections/academy/PrintedEditions/index.tsx) на Academy та окремій [сторінці](<../app/[locale]/academy/(no-menu)/printed-publications/page.tsx>).
 
 - PDF не зберігаються в git чи `public`: GitHub блокує файли понад 100 MiB, а трафік Vercel платний. Обкладинка — у `public/academyPage/printedEditions`.
 - `*.workers.dev` блокують мережеві фільтри частини користувачів, тому [files worker](../cloudflare/files-worker) і R2 bucket `protez-files` не використовуються, доки файли не віддаються з власного домену.

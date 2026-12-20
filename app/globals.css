@@ -29,6 +29,7 @@
   --protezBorder: 1px solid #4e4e4e;
   /*  */
   --section-padding-horizontal: 168px;
+  --header-height: 94px;
 
   --teal: #0f9e8b;
   --teal-dark: #0c7a6b;
@@ -76,6 +77,7 @@
 @media (max-width: 1024px) {
   :root {
     --section-padding-horizontal: 60px;
+    --header-height: 108px;
   }
 }
 

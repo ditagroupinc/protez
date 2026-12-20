@@ -13,7 +13,7 @@ export default function FinancialAuditLayout({ children }: { children: ReactNode
         arrowUp={false}
       />
       {children}
-      <Footer layout="childrenProstheticsPage" />
+      <Footer variant="foundation" />
     </>
   )
 }

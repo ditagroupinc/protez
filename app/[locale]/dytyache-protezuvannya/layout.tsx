@@ -13,7 +13,7 @@ export default function ChildrenProstheticsLayout({ children }: { children: Reac
         arrowUp={false}
       />
       {children}
-      <Footer layout="childrenProstheticsPage" />
+      <Footer variant="foundation" />
     </>
   )
 }

@@ -9,7 +9,7 @@
     "financialAudit": "Financial Audit",
     "protezPage": {
       "actionButtons": {
-        "needAProthesis": "Потрібeн протез"
+        "needAProthesis": "Need a prosthesis"
       },
       "navigation": [
         "Home",
@@ -62,8 +62,6 @@
     },
     "giveHope": "Give Hope!",
     "protezAcademy": "Protez Academy",
-    "subscribe": "Subscribe",
-    "supportAcademy": "Support Academy",
     "nonprofitOrganization": "Nonprofit organization 501(c)(3) EIN: 88-2437069",
     "sendChecks": "Please send checks to:",
     "address": "Protez Foundation 3510 Hopkins Pl, W130D, Oakdale, MN 55128, United States of America",

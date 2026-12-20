@@ -6,9 +6,9 @@ import Footer from '@/sections/_shared/Footer'
 export default function ThankYouLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Header variant="general" ancorLinks={false} arrowUp={false} />
+      <Header variant="general" sideMenu="none" ancorLinks={false} arrowUp={false} />
       {children}
-      <Footer layout="protezPage" />
+      <Footer variant="foundation" />
     </>
   )
 }

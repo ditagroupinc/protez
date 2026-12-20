@@ -16,10 +16,9 @@ import { NEED_A_PROTHESIS_URL } from './config'
 type Props = {
   accent: 'red' | 'blue' | 'teal'
   closeMenu: () => void
-  linkToAcademy?: boolean
 }
 
-const GeneralMenu = ({ accent, closeMenu, linkToAcademy = false }: Props) => {
+const GeneralMenu = ({ accent, closeMenu }: Props) => {
   const t = useTranslations('shared.header')
 
   const locale = useLocale()
@@ -40,17 +39,13 @@ const GeneralMenu = ({ accent, closeMenu, linkToAcademy = false }: Props) => {
   return (
     <>
       <div className={style.protezAcademyLinkWrapper}>
-        <Link
-          href={linkToAcademy ? '/academy' : '/'}
-          onClick={closeMenu}
-          className={`${style.protezAcademyLink} ${accentClass}`}
-        >
-          <H3>{linkToAcademy ? t('protezAcademy') : t('protezPage.navigation.0')}</H3>
+        <Link href="/" onClick={closeMenu} className={`${style.protezAcademyLink} ${accentClass}`}>
+          <H3>{t('protezPage.navigation.0')}</H3>
           {icons.arrowUp(`${style.icon} ${accentClass}`)}
         </Link>
       </div>
       <div className={style.lowerPart}>
-        <div className={`${style.lowerPartButtonsContainer} ${style.noNav}`}>
+        <div className={style.lowerPartButtonsContainer}>
           <MakeDonationButton
             className={style.lowerPartButton}
             size="normal"

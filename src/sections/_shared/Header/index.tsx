@@ -45,31 +45,33 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
   const hasSideMenu = resolvedSideMenu !== 'none'
 
   const [headerIsOpened, setHeaderIsOpened] = useState(false)
+  const [menuWasOpened, setMenuWasOpened] = useState(false)
   const ref = useOutsideClick(() => setHeaderIsOpened(false))
 
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
   const isHomePage = variant === 'home' && pathname === '/'
-  const isAcademy = variant === 'academy' || variant === 'academyGeneral'
-  const [pastHero, setPastHero] = useState(false)
+  const isAcademy = variant === 'academy'
+  const [scrolled, setScrolled] = useState(false)
   const [, startTransition] = useTransition()
 
   useEffect(() => {
-    if (!isHomePage) return
-    const hero = document.getElementById(cfg.homeAnchor)
+    const hero = isHomePage ? document.getElementById(cfg.homeAnchor) : null
     const header = ref.current as HTMLElement | null
 
-    if (!hero) return
-
     const updateHeader = () => {
-      setPastHero(hero.getBoundingClientRect().bottom <= (header?.offsetHeight ?? 0))
+      setScrolled(
+        hero
+          ? hero.getBoundingClientRect().bottom <= (header?.offsetHeight ?? 0)
+          : window.scrollY > 0
+      )
     }
 
     updateHeader()
     const resizeObserver = new ResizeObserver(updateHeader)
 
-    resizeObserver.observe(hero)
+    if (hero) resizeObserver.observe(hero)
     if (header) resizeObserver.observe(header)
     window.addEventListener('scroll', updateHeader, { passive: true })
 
@@ -104,8 +106,14 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
     }
   }, [headerIsOpened, hasSideMenu])
 
-  const toggleHeader = () => setHeaderIsOpened(prev => !prev)
+  const toggleHeader = () => {
+    setMenuWasOpened(true)
+    setHeaderIsOpened(prev => !prev)
+  }
   const closeMenu = () => setHeaderIsOpened(false)
+
+  const headerState = scrolled ? style.frosted : isHomePage ? style.overHero : style.atTop
+  const ctasMotion = headerIsOpened ? style.ctasHidden : menuWasOpened ? style.ctasShown : ''
 
   const logoHref = ancorLinks ? `#${cfg.homeAnchor}` : isAcademy ? '/academy' : '/'
 
@@ -127,7 +135,7 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
     }
 
     if (resolvedSideMenu === 'general') {
-      return <GeneralMenu accent={cfg.accent} closeMenu={closeMenu} linkToAcademy={isAcademy} />
+      return <GeneralMenu accent={cfg.accent} closeMenu={closeMenu} />
     }
 
     return null
@@ -135,17 +143,14 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
 
   return (
     <>
-      <header
-        ref={ref}
-        className={`${style.header} ${style[variant]} ${isHomePage ? (pastHero ? style.frosted : style.overHero) : ''}`}
-      >
+      <header ref={ref} className={`${style.header} ${style[variant]} ${headerState}`}>
         <Link scroll={true} href={logoHref}>
           {cfg.logoRender(style.protezLogo)}
         </Link>
 
         <div className={style.topMenu}>
-          <div className={style.buttonsGroup}>
-            <TopBarCtas variant={variant} darkText={isHomePage && pastHero} />
+          <div className={`${style.buttonsGroup} ${ctasMotion}`}>
+            <TopBarCtas variant={variant} darkText={scrolled} />
           </div>
           <div className={style.languageWrapper}>
             {icons.world(style.worldIcon)}
@@ -169,14 +174,24 @@ const Header = ({ variant, sideMenu, ancorLinks = true, arrowUp = true }: Props)
           </div>
           {hasSideMenu && (
             <div className={style.desktopBurger}>
-              <BurgerButton color={cfg.accent} onClick={toggleHeader} close={headerIsOpened} />
+              <BurgerButton
+                color={cfg.accent}
+                isBlack={scrolled}
+                onClick={toggleHeader}
+                close={headerIsOpened}
+              />
             </div>
           )}
         </div>
 
         {hasSideMenu && (
           <div className={style.burgerButtonContainer}>
-            <BurgerButton color={cfg.accent} onClick={toggleHeader} close={headerIsOpened} />
+            <BurgerButton
+              color={cfg.accent}
+              isBlack={scrolled}
+              onClick={toggleHeader}
+              close={headerIsOpened}
+            />
           </div>
         )}
 

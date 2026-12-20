@@ -7,7 +7,6 @@ export type AcademyTitleName =
   | 'about-us'
   | 'academy-students'
   | 'current-training-programs'
-  | 'footer'
   | 'mission-and-values'
   | 'our-goals'
   | 'our-results'
@@ -53,12 +52,6 @@ export const ACADEMY_TITLES: Record<AcademyTitleName, AcademyTitleEntry> = {
     alt: 'current-training-programs',
     desktop: { en: { width: 436, height: 142 }, uk: { width: 523, height: 146 } },
     mobile: { en: { width: 299, height: 139 }, uk: { width: 303, height: 90 } },
-  },
-  footer: {
-    base: 'footer',
-    alt: 'footer',
-    desktop: { en: { width: 635, height: 165 }, uk: { width: 750, height: 156 } },
-    mobile: { en: { width: 325, height: 92 }, uk: { width: 339, height: 96 } },
   },
   'mission-and-values': {
     base: 'mission-and-values',

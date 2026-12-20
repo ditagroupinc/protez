@@ -9,18 +9,12 @@ import AcademyButton from '@/components/AcademyButton'
 
 import { HeaderVariant, NEED_A_PROTHESIS_URL } from './config'
 
-const HomeCtas = ({
-  darkText,
-  donationVariant,
-}: {
-  darkText: boolean
-  donationVariant?: 'primary-teal' | 'primary-blue'
-}) => {
+const HomeCtas = ({ darkText }: { darkText: boolean }) => {
   const t = useTranslations('shared.header')
 
   return (
     <>
-      <MakeDonationButton size="small" variant={donationVariant} />
+      <MakeDonationButton size="small" />
       <Button
         as="link"
         href={NEED_A_PROTHESIS_URL}
@@ -34,7 +28,7 @@ const HomeCtas = ({
   )
 }
 
-const AcademyCtas = () => {
+const AcademyCtas = ({ darkText }: { darkText: boolean }) => {
   const t = useTranslations('academy')
 
   return (
@@ -49,49 +43,29 @@ const AcademyCtas = () => {
       >
         {t('cta.apply')}
       </AcademyButton> */}
-      <AcademyButton as="link" href="/" variant="secondary-white" size="small">
+      <AcademyButton
+        as="link"
+        href="/"
+        variant={darkText ? 'secondary-black' : 'secondary-white'}
+        size="small"
+      >
         {t('header.cta.foundation')}
       </AcademyButton>
     </>
   )
 }
 
-const ChildrenProstheticsCtas = () => {
+const GeneralCtas = ({ darkText }: { darkText: boolean }) => {
   const t = useTranslations('shared.header')
+  const outlineVariant = darkText ? 'secondary-black' : 'secondary-white'
 
   return (
     <>
-      <MakeDonationButton size="small" variant="primary-teal" />
-      <Button
-        as="link"
-        href={NEED_A_PROTHESIS_URL}
-        target="_blank"
-        variant="secondary-black"
-        size="small"
-      >
-        {t('protezPage.actionButtons.needAProthesis')}
-      </Button>
-    </>
-  )
-}
-
-const GeneralCtas = () => {
-  const t = useTranslations('shared.header')
-
-  return (
-    <>
-      <Button as="link" href="/" variant="secondary-white" size="small">
+      <Button as="link" href="/" variant={outlineVariant} size="small">
         {t('academyPage.actionButtons.protezFoundation')}
       </Button>
-      <MakeDonationButton size="small" />
-      <Button
-        as="link"
-        href={NEED_A_PROTHESIS_URL}
-        target="_blank"
-        variant="secondary-white"
-        size="small"
-      >
-        {t('protezPage.actionButtons.needAProthesis')}
+      <Button as="link" href="/academy" variant={outlineVariant} size="small">
+        {t('protezAcademy')}
       </Button>
     </>
   )
@@ -104,11 +78,8 @@ const TopBarCtas = ({
   variant: HeaderVariant
   darkText?: boolean
 }) => {
-  if (variant === 'academy') return <AcademyCtas />
-  if (variant === 'academyGeneral')
-    return <HomeCtas darkText={false} donationVariant="primary-blue" />
-  if (variant === 'childrenProsthetics') return <ChildrenProstheticsCtas />
-  if (variant === 'general') return <GeneralCtas />
+  if (variant === 'academy') return <AcademyCtas darkText={darkText} />
+  if (variant === 'general') return <GeneralCtas darkText={darkText} />
 
   return <HomeCtas darkText={darkText} />
 }

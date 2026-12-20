@@ -12,7 +12,8 @@
   align-items: center;
   justify-content: space-between;
   z-index: 20;
-  padding: 24px 46px;
+  height: var(--header-height);
+  padding: 0 46px;
 
   &::before {
     content: '';
@@ -20,9 +21,10 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-color: rgba(19, 19, 19, 0.6);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+  }
+
+  &.atTop::before {
+    background: linear-gradient(rgba(16, 16, 16, 1), rgba(16, 16, 16, 0));
   }
 
   &.overHero::before {
@@ -34,34 +36,17 @@
 
     &::before {
       background-color: rgba(255, 255, 255, 0.4);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
 
-    .protezLogo,
-    .worldIcon {
-      filter: invert(1);
+    .protezLogo path[fill='white'],
+    .worldIcon path {
+      fill: var(--black);
     }
 
     .divider {
       background-color: var(--black);
-    }
-  }
-
-  &.childrenProsthetics {
-    background-color: var(--white);
-    color: var(--forest);
-    border-bottom: 1px solid var(--mint-grey);
-
-    &::before {
-      display: none;
-    }
-
-    .protezLogo,
-    .worldIcon {
-      filter: invert(1);
-    }
-
-    .divider {
-      background-color: var(--forest);
     }
   }
 }
@@ -115,6 +100,37 @@
   display: flex;
   align-items: center;
   gap: 16px;
+
+  &.ctasHidden {
+    animation: ctasHide 0.4s ease forwards;
+    pointer-events: none;
+  }
+
+  &.ctasShown {
+    animation: ctasShow 0.4s ease;
+  }
+}
+
+@keyframes ctasHide {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes ctasShow {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttonsGroup.ctasHidden,
+  .buttonsGroup.ctasShown {
+    animation-duration: 1ms;
+  }
 }
 
 .languageWrapper {
@@ -155,20 +171,6 @@
   color: var(--blue);
 }
 
-.header.childrenProsthetics .localeBtn {
-  color: var(--teal);
-
-  &:hover {
-    color: var(--teal-dark);
-  }
-
-  &:disabled,
-  &[disabled] {
-    color: var(--black);
-    opacity: 1;
-  }
-}
-
 .sideMenu {
   position: fixed;
   right: 0;
@@ -178,12 +180,12 @@
   justify-content: space-between;
   border-left: var(--greyBorder);
 
-  padding-top: 28px;
+  padding-top: 0;
   padding-bottom: 0;
   z-index: 11;
   transform: translateX(100%);
   transition: transform 0.5s;
-  max-width: 440px;
+  max-width: 350px;
   width: 100%;
   height: 100%;
   background-color: var(--white);
@@ -195,16 +197,21 @@
   }
 
   &.academy {
-    padding-top: 24px;
     color: var(--dark);
   }
 }
 
 .topLinks {
   flex-shrink: 0;
+  height: var(--header-height);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 8px;
+
+  .protezAcademyLinkWrapper {
+    height: auto;
+  }
 }
 
 .sideMenu.expandedContacts {
@@ -226,7 +233,7 @@
 }
 
 .protezAcademyLinkWrapper {
-  height: 40px;
+  height: var(--header-height);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -258,7 +265,7 @@
 }
 
 .protezFoundationLinkWrapper {
-  height: 46px;
+  height: var(--header-height);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -316,7 +323,6 @@
   border-top: var(--greyBorder);
 
   @include padding-side-mixin;
-  max-height: calc(100% - 46px - 266px);
 }
 
 .navigation {
@@ -387,10 +393,6 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-
-  &.noNav {
-    margin-top: 24px;
-  }
 }
 .lowerPartButton {
   width: 100%;
@@ -577,13 +579,7 @@ a.contactNumber {
 
 @media (max-width: 1366px) {
   .header {
-    padding: 24px 40px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .header {
-    padding: 32px 40px;
+    padding: 0 40px;
   }
 }
 
@@ -611,10 +607,6 @@ a.contactNumber {
 }
 
 @media (max-width: 600px) {
-  .header {
-    padding: 32px 40px;
-  }
-
   .sideMenu {
     max-width: 100%;
     width: 100%;

@@ -19,6 +19,10 @@
 
 Межі кегля текстових заголовків Home задають `--mobile-home-heading-max-size` та `--desktop-home-heading-max-size` у [root styles](../src/sections/home/_root/style.module.scss); локальні формули зменшують довгі рядки під доступну ширину.
 
+[Header](../src/sections/_shared/Header/style.module.scss) на всіх сторінках: вгорі — білий текст на темному градієнті (на Home градієнт дає Hero, хедер прозорий до кінця Hero), після скролу — `frosted` із темним текстом, лого й кнопками. `--header-height` у [CSS tokens](../app/globals.css) задає висоту хедера, його градієнта й blur, градієнта Hero на Home та верхнього блоку посилань у бургері.
+
+[Footer](../src/sections/_shared/Footer/index.tsx) спільний для всіх сторінок: лівий блок однаковий; `variant="academy"` для `/academy` і дочірніх сторінок дає контакти Academy та посилання на умови, `foundation` — контакти фонду для решти.
+
 Білий фон body Home задають ті самі root styles. [SmokeWrapper](../src/sections/home/_root/SmokeWrapper) задає темний фон і білий текст усім блокам із димом, включно з MailingList; у світлих секціях Home диму немає. Прозорий варіант спільного Partners вмикається лише для Home; Footer зберігає власні кольори.
 
 [AnimatedGlowBackground](../src/components/AnimatedGlowBackground) — спільна анімація фону Hero фінансового звіту та Sample Prostheses Costs на Home.

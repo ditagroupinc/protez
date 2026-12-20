@@ -13,28 +13,20 @@ import ProtezImage from '@/components/ProtezImage'
 import { ProtezIDs } from '@/consts'
 import Button from '@/components/Button'
 import { Body } from '@/components/Typography'
+import { Link } from '@/lib/i18n'
 import { forwardRef } from 'react'
 
-type FooterLayout = 'protezPage' | 'academyPage' | 'childrenProstheticsPage'
-type FooterAccent = 'red' | 'blue' | 'teal'
-type FooterProps = { layout: FooterLayout; accent?: FooterAccent }
+type FooterProps = { variant: 'foundation' | 'academy' }
 
-const accentByLayout: Record<FooterLayout, FooterAccent> = {
-  protezPage: 'teal',
-  academyPage: 'blue',
-  childrenProstheticsPage: 'teal',
-}
-
-const Footer = forwardRef<HTMLDivElement, FooterProps>(function ({ layout, accent }, ref) {
+const Footer = forwardRef<HTMLDivElement, FooterProps>(function ({ variant }, ref) {
   const locale = useLocale()
   const t = useTranslations('shared.footer')
-  const accentColor = accent ?? accentByLayout[layout]
+  const tAcademy = useTranslations('academy.footer')
+  const isAcademy = variant === 'academy'
 
   return (
     <footer ref={ref} id={ProtezIDs.Footer} className={style.footer}>
-      <div
-        className={`${style.footerTop} ${style[accentColor]} ${layout === 'childrenProstheticsPage' ? style.childrenProstheticsPage : ''}`}
-      >
+      <div className={`${style.footerTop} ${style[variant]}`}>
         <div className={style.footerTopContent}>
           <div className={style.left}>
             <SectionTitle
@@ -54,66 +46,63 @@ const Footer = forwardRef<HTMLDivElement, FooterProps>(function ({ layout, accen
             </SectionTitle>
 
             <div className={style.buttonGroup}>
-              {layout === 'academyPage' ? (
-                <>
-                  <Button as="link" href="/" variant="primary-white" size="normal">
-                    {t('subscribe')}
-                  </Button>
-                  <Button as="link" href="/" variant="primary-black" size="normal">
-                    {t('supportAcademy')}
-                  </Button>
-                </>
-              ) : layout === 'childrenProstheticsPage' ? (
-                <>
-                  <Button
-                    as="link"
-                    href="/donate"
-                    variant="primary-black"
-                    size="normal"
-                    className={style.fullWidth}
-                  >
-                    {t('giveHope')}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button as="link" href="/donate" variant="primary-black" size="normal">
-                    {t('giveHope')}
-                  </Button>
-                  <Button as="link" href="/academy" variant="secondary-white" size="normal">
-                    {t('protezAcademy')}
-                  </Button>
-                </>
-              )}
+              <Button as="link" href="/donate" variant="primary-black" size="normal">
+                {t('giveHope')}
+              </Button>
+              <Button as="link" href="/academy" variant="secondary-white" size="normal">
+                {t('protezAcademy')}
+              </Button>
             </div>
           </div>
-          <div className={style.right}>
-            <Body>{t('nonprofitOrganization')}</Body>
-            <Divider className={style.divider} />
-            <div>
-              <Body className={style.descTitle}>{t('sendChecks')}</Body>
-              <Body className={style.descAddress}>{t('address')}</Body>
+          {isAcademy ? (
+            <div className={style.right}>
+              <Body>{tAcademy('nonprofit')}</Body>
+              <Divider className={style.divider} />
+              <div>
+                <Body className={style.descTitle}>{tAcademy('legalAddressLabel')}</Body>
+                <Body className={style.descAddress}>{tAcademy('legalAddress')}</Body>
+              </div>
+              <Body className={style.descTitle}>
+                <a href="tel:+380509843356">{tAcademy('phone')}</a>
+              </Body>
+              <Body className={style.descTitle}>{tAcademy('email')}</Body>
             </div>
-            <Body className={style.descTitle}>{t('email')}</Body>
-            <a
-              aria-label="Protez Foundation"
-              href="https://app.candid.org/profile/14058903/protez-foundation-88-2437069/?pkId=5383b219-0323-4c41-a06c-73d362f764a7"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ProtezImage
-                src="https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/14058903/svg"
-                alt="Candid Platinum Transparency seal"
-                width={138}
-                height={46}
-                external
-                unoptimized
-              />
-            </a>
-          </div>
+          ) : (
+            <div className={style.right}>
+              <Body>{t('nonprofitOrganization')}</Body>
+              <Divider className={style.divider} />
+              <div>
+                <Body className={style.descTitle}>{t('sendChecks')}</Body>
+                <Body className={style.descAddress}>{t('address')}</Body>
+              </div>
+              <Body className={style.descTitle}>{t('email')}</Body>
+              <a
+                aria-label="Protez Foundation"
+                href="https://app.candid.org/profile/14058903/protez-foundation-88-2437069/?pkId=5383b219-0323-4c41-a06c-73d362f764a7"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ProtezImage
+                  src="https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/14058903/svg"
+                  alt="Candid Platinum Transparency seal"
+                  width={138}
+                  height={46}
+                  external
+                  unoptimized
+                />
+              </a>
+            </div>
+          )}
         </div>
       </div>
-      <div className={style.footerBottom}>{t('madeBy')}</div>
+      <div className={style.footerBottom}>
+        <span>{t('madeBy')}</span>
+        {isAcademy && (
+          <Link href="/academy/terms-conditions" className={style.termsLink}>
+            {tAcademy('terms')}
+          </Link>
+        )}
+      </div>
     </footer>
   )
 })

@@ -21,7 +21,7 @@ import tetianaPhoto from '../../../../public/protezPage/veterans/tetiana.png'
 
 interface VeteranMeta {
   img: StaticImageData
-  facebook: string
+  facebook?: string
   instagram: string
   url?: string
   videoLink?: string
@@ -38,9 +38,7 @@ type VeteranItem = {
 const veteransMeta: VeteranMeta[] = [
   {
     img: vadymPhoto,
-    facebook: 'https://www.facebook.com/donate/238890858497931/199310116131457/',
     instagram: 'https://www.instagram.com/reel/CqPla3pO_nT/?igshid=MzRlODBiNWFlZA==',
-    url: 'VadymFedorov',
     videoLink:
       'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Fprostheticsforukrainians%2Fvideos%2F3490463647948673%2F%3Fidorvanity%3D238890858497931&show_text=false&width=267&t=0',
     linkedin:
@@ -52,7 +50,6 @@ const veteransMeta: VeteranMeta[] = [
       'https://www.facebook.com/prostheticsforukrainians/posts/pfbid02ABFsNzJ81L8tBotVsVVbDwhuoeGWLsrzjbq8WRhXBYS327eFWUskaHVGXHxe9KLtl',
     instagram:
       'https://www.instagram.com/p/CuGu1bEuIaf/?utm_source=ig_web_copy_link&igshid=MzRlODBiNWFlZA%3D%3D=',
-    url: 'ArtemSvergun',
     videoLink:
       'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Fprostheticsforukrainians%2Fvideos%2F778775984044964%2F&show_text=false&width=267&t=0',
     linkedin:
@@ -181,9 +178,11 @@ const Veterans = () => {
                               {icons.iconLinkedin(style.icon)}
                             </a>
                           )}
-                          <a target="blank" href={slide.facebook as string}>
-                            {icons.iconFacebook(style.icon)}
-                          </a>
+                          {slide.facebook && (
+                            <a target="blank" href={slide.facebook}>
+                              {icons.iconFacebook(style.icon)}
+                            </a>
+                          )}
                           <a target="blank" href={slide.instagram as string}>
                             {icons.iconInstagram(style.icon)}
                           </a>
@@ -290,9 +289,11 @@ const Veterans = () => {
                             {icons.iconLinkedin(style.icon)}
                           </a>
                         )}
-                        <a target="blank" href={slide.facebook as string}>
-                          {icons.iconFacebook(style.icon)}
-                        </a>
+                        {slide.facebook && (
+                          <a target="blank" href={slide.facebook}>
+                            {icons.iconFacebook(style.icon)}
+                          </a>
+                        )}
                         <a target="blank" href={slide.instagram as string}>
                           {icons.iconInstagram(style.icon)}
                         </a>
