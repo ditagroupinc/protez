@@ -49,28 +49,23 @@
       "values": [
         {
           "icon": "support-ukraine.svg",
-          "title": "Human-centeredness",
-          "text": "The patient is at the center of every decision. We work not with a diagnosis, but with a person — their goals, function, and quality of life."
+          "title": "Person at the center",
+          "text": "We teach how to plan rehabilitation around a person's goals and everyday life."
         },
         {
           "icon": "professional-excellence.svg",
-          "title": "Quality and professionalism",
-          "text": "We teach modern, evidence-based, and clinically relevant approaches that deliver real results in practice."
+          "title": "Evidence-based approach",
+          "text": "We rely on scientific evidence and examine how to apply it in clinical situations."
         },
         {
           "icon": "practical-experience.svg",
-          "title": "Practicality",
-          "text": "Education must build skills. We focus on what can be applied immediately when working with a patient."
-        },
-        {
-          "icon": "global-development.svg",
-          "title": "Continuous development",
-          "text": "We continuously grow by adopting new approaches and technologies in our practice."
+          "title": "Hands-on learning",
+          "text": "Participants practice skills in trainings so they can later apply them in their work."
         },
         {
           "icon": "innovation.svg",
-          "title": "Innovation",
-          "text": "We search for, test, and implement new technologies, solutions, and learning formats in prosthetics and rehabilitation."
+          "title": "Professional development",
+          "text": "We update our training programs, introduce specialists to new technologies, and bring in Ukrainian and international experts."
         }
       ]
     },

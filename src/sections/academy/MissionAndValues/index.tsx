@@ -25,7 +25,7 @@ const sliderSettings = {
   arrows: false,
   infinite: false,
   speed: 500,
-  slidesToShow: 5,
+  slidesToShow: 4,
   slidesToScroll: 1,
   responsive: [
     { breakpoint: 1366, settings: { slidesToShow: 4 } },
